@@ -1,3 +1,26 @@
+# Self-Assessment Reflection
+#
+# 1. Which cleaning decision feels most ambiguous?
+# Filling in missing values feels the most ambiguous because
+# using the mean does not always represent what actually
+# happened in a sale. I would want more information about
+# the missing orders before making this decision with real data.
+#
+# 2. Would someone understand why I made each decision?
+# Yes, my comments explain why I made each cleaning decision.
+# I removed rows missing order IDs or dates because they are
+# important for tracking orders. I filled missing quantities
+# with the mean to keep the data usable. I removed duplicates
+# and unrealistic quantities because they could affect the
+# results. I kept negative revenue because it can represent
+# customer returns.
+#
+# 3. What was the most important thing I noticed?
+# I was surprised by how many problems were in the original
+# dataset. There were missing values, incorrect dates, and
+# unrealistic quantities. This showed me why cleaning data
+# is important before analyzing it.
+
 import pandas as pd
 
 df = pd.read_csv("data/messy_sales.csv")
@@ -78,6 +101,13 @@ print("\nShape after removing duplicates:", df.shape)
 # Check summary statistics
 print("\nSummary statistics:")
 print(df.describe())
+
+# The negative revenue values may look unusual, but they represent
+# customer returns, so they should be kept in the dataset.
+#
+# The maximum quantity of 9,999 is unrealistic and is a placeholder
+# value, not a real sale. These rows are removed because they would
+# make the sales analysis inaccurate.
 
 # Remove placeholder values in quantity_sold
 df = df[df["quantity_sold"] != 9999]
